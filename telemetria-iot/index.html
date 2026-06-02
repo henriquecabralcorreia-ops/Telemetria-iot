@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telemetry SCADA - Dashboard Industrial</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Ubuntu:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="scada-layout">
+        <aside class="sidebar">
+            <div class="logo-container">
+                <h2>TELEMETRY SCADA</h2>
+                <span>INDÚSTRIA 4.0</span>
+            </div>
+            
+            <form id="form-sensor" onsubmit="event.preventDefault(); adicionarSensor();">
+                <h3>Provisionar Ativo</h3>
+                
+                <div class="form-group">
+                    <label for="nome">Tag do Ativo (Nome):</label>
+                    <input type="text" id="nome" placeholder="Ex: Termopar Tipo K - Forno 01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="tipo">Tipo de Grandeza:</label>
+                    <select id="tipo" required>
+                        <option value="TEMPERATURA">Temperatura (°C)</option>
+                        <option value="PRESSAO">Pressão (Bar)</option>
+                        <option value="UMIDADE">Umidade (%)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="valor">Valor Corrente (Numérico):</label>
+                    <input type="number" id="valor" step="0.1" placeholder="Ex: 450" required>
+                </div>
+
+                <button type="submit" id="btn-salvar">Cadastrar no Barramento</button>
+            </form>
+
+            <div class="factory-info">
+                <p>Planta: Octávio Marcondes Ferraz</p>
+                <p>Status da Rede: <span class="net-ok">ONLINE</span></p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h1>Painel Operacional de Telemetria</h1>
+                <div id="relogio-industrial">Média de Operação da Planta</div>
+            </header>
+
+            <div class="grid-sensores" id="grid-sensores">
+                </div>
+
+            <div class="chart-section">
+                <h3>Consolidação de Médias das Categorias</h3>
+                <div class="chart-container">
+                    <canvas id="chartMedias"></canvas>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
